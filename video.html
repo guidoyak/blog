@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spaceship Earth - Video</title>
+    <!-- Importazione del font Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Reset di base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Impostazioni del corpo della pagina e dello sfondo */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-image: url('bg.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Intestazione in alto con titolo e menu */
+        header {
+            width: 100%;
+            text-align: center;
+            padding: 40px 20px 20px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+        }
+
+        h1 {
+            font-size: 3rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* Stile del Menu */
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 20px;
+            border: 1px solid #ffffff;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        /* Effetto hover e stato attivo */
+        nav a:hover, nav a.active {
+            background-color: #ffffff;
+            color: #000000;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Contenitore principale per centrare la scheda */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 40px 20px;
+        }
+
+        /* La scheda nera centrale */
+        .content-card {
+            background-color: #000000;
+            width: 50vw; /* Larga il 50% dello schermo */
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+            text-align: left;
+        }
+
+        /* Intestazione della sezione Video */
+        .section-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #444444;
+            padding-bottom: 12px;
+        }
+
+        .section-header {
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: #ffffff;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .channel-link {
+            font-size: 0.9rem;
+            color: #88c0ff;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: color 0.2s ease;
+        }
+
+        .channel-link:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Blocco del singolo video */
+        .video-item {
+            margin-bottom: 40px;
+            padding-bottom: 35px;
+            border-bottom: 1px solid #222222;
+        }
+
+        .video-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .video-title {
+            font-size: 1.2rem;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .video-date {
+            color: #88c0ff;
+            font-weight: 400;
+        }
+
+        /* Contenitore responsivo per il video */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Proporzione 16:9 */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #111111;
+            border-radius: 6px;
+            border: 1px solid #333333;
+            margin-bottom: 18px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-brief {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #dddddd;
+            text-align: justify;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+
+        /* Pulsante link YouTube */
+        .youtube-btn {
+            display: inline-block;
+            font-size: 0.85rem;
+            color: #88c0ff;
+            text-decoration: none;
+            border: 1px solid #335588;
+            padding: 8px 14px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .youtube-btn:hover {
+            background-color: #88c0ff;
+            color: #000000;
+            border-color: #88c0ff;
+            box-shadow: 0 0 10px rgba(136, 192, 255, 0.4);
+        }
+
+        /* Adattamento Responsive */
+        @media (max-width: 1024px) {
+            .content-card {
+                width: 80vw;
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .content-card {
+                width: 95vw;
+                padding: 20px;
+            }
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .section-header {
+                font-size: 1.4rem;
+            }
+            .video-brief {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Spaceship Earth</h1>
+        <nav>
+            <a href="intro.html">Intro</a>
+            <a href="projects.html">Projects</a>
+            <a href="stories.html">Stories</a>
+            <a href="video.html" class="active">Video</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="content-card">
+
+            <div class="section-header-row">
+                <h2 class="section-header">Video</h2>
+                <a href="https://www.youtube.com/@voyagers_cosmos" target="_blank" rel="noopener" class="channel-link">
+                    @voyagers_cosmos — YouTube Channel &nearr;
+                </a>
+            </div>
+
+            <!-- Video 1 -->
+            <article class="video-item">
+                <h3 class="video-title">
+                    &gt;&gt; Spaceship Earth | <span class="video-date">October 2026</span>
+                </h3>
+                <div class="video-container">
+                    <iframe
+                        src="https://www.youtube.com/embed/vkJUqDa3vrs"
+                        title="Spaceship Earth"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="video-brief">
+                    Guided by the reflection in its description, "We are alien astronauts in a journey across the galaxy and the universe," this introductory video frames the vision behind Spaceship Earth and the Voyagers of the Cosmos channel. Rather than viewing space travel as a distant technological endeavor, it invites viewers to recognize planet Earth itself as our first vessel moving ceaselessly through interstellar space. Serving as a contemplative gateway to the blog's space architecture studies and science-fiction writings, the piece captures a cosmic perspective in which humanity already travels across the Milky Way, preparing to extend its journey into the universe.
+                </p>
+                <a href="https://www.youtube.com/watch?v=vkJUqDa3vrs" target="_blank" rel="noopener" class="youtube-btn">
+                    [ WATCH ON YOUTUBE &gt; ]
+                </a>
+            </article>
+
+            <!-- Video 2 -->
+            <article class="video-item">
+                <h3 class="video-title">
+                    &gt;&gt; V2 Envisioning the Path Toward Deep Space Cities Guido Sbrogiò | <span class="video-date">October 2026</span>
+                </h3>
+                <div class="video-container">
+                    <iframe
+                        src="https://www.youtube.com/embed/aswtW92zESk"
+                        title="V2 Envisioning the Path Toward Deep Space Cities Guido Sbrogiò"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="video-brief">
+                    Developed as a concept study for the Aurelia Prize in Design for Space Urbanism, this video explores innovative approaches to space architecture and future mission design. As the International Space Station approaches retirement around 2030 and commercial Low Earth Orbit stations such as Vast's Haven, Axiom Station, and Starlab emerge, extending civilization permanently into deep space demands a new architectural paradigm. The presentation outlines a multi-phased roadmap from 2030 to the far future, proposing modular, expandable, evolvable, and autonomous infrastructures for commercial, industrial, habitable, and scientific use, maximizing resource self-sufficiency for public, private, and governmental actors building multi-generational deep-space settlements.
+                </p>
+                <a href="https://www.youtube.com/watch?v=aswtW92zESk" target="_blank" rel="noopener" class="youtube-btn">
+                    [ WATCH ON YOUTUBE &gt; ]
+                </a>
+            </article>
+
+            <!-- Video 3 -->
+            <article class="video-item">
+                <h3 class="video-title">
+                    &gt;&gt; Interstellar Generation Spaceship Chrysalis - Project Hyperion | <span class="video-date">October 2026</span>
+                </h3>
+                <div class="video-container">
+                    <iframe
+                        src="https://www.youtube.com/embed/VeT4gD239qw"
+                        title="Interstellar Generation Spaceship Chrysalis - Project Hyperion"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="video-brief">
+                    This video presents the conceptual design of the Chrysalis Generational Starship, first-prize winner of the Initiative for Interstellar Studies' Project Hyperion Design Competition. Adopting a transdisciplinary approach grounded in current and near-future technologies (TRL-2), Chrysalis is conceived as a self-sustaining interstellar ark carrying roughly 1,500 inhabitants on a 400-year voyage to the Proxima Centauri system, preserving human culture, technology, and terrestrial ecosystems. The preliminary study details internal habitat configuration, closed-loop life-support systems, power generation, long-term food and resource sustainability, maintenance, 3D renderings, technical specifications, subsystem budgets, and the psychological, sociological, and governance frameworks required for a stable society across centuries.
+                </p>
+                <a href="https://www.youtube.com/watch?v=VeT4gD239qw" target="_blank" rel="noopener" class="youtube-btn">
+                    [ WATCH ON YOUTUBE &gt; ]
+                </a>
+            </article>
+
+        </div>
+    </main>
+
+</body>
+</html>
